@@ -1,119 +1,127 @@
 SHARDOPS - ESTADO ACTUAL DEL REPOSITORIO
 ============================================================
 FECHA DE ACTUALIZACION: 17 de diciembre de 2026
-ALCANCE: Estabilizacion de la base web y correccion de dependencias vulnerables
+ALCANCE: Cierre del primer incremento funcional (Supabase Auth + proyectos MU Online)
 
 1. ESTADO GENERAL
 -----------------
-SHARDOPS se encuentra en estado de prototipo inicial estabilizado.
-La aplicacion web arranca y compila, pero la mayoria de las funcionalidades
-descritas en la documentacion de producto NO estan implementadas todavia.
+SHARDOPS es un prototipo funcional con integracion real a Supabase (PostgreSQL).
+La autenticacion, la confirmacion de correo, la sesion persistente y la gestion
+del proyecto MU Online del usuario operan contra el proyecto Supabase real.
 
 Estado real por area:
-- App web (shardops-web): prototipo funcional de una sola pagina (/).
-- Dashboard: prototipo con datos simulados (mock) en memoria; no hay backend.
-- Copilot: panel visual con respuestas simuladas (aleatorias); no hay IA real.
-- Navegacion lateral: solo Dashboard (/) esta activo; el resto de secciones
-  (Mi Proyecto, Lifecycle, Planificacion, Inteligencia, Market, Finanzas, Salir)
-  aparecen deshabilitadas como "Proximamente" porque sus rutas no existen.
-- Tests automatizados: NO existen (no hay script "test" ni archivos de prueba).
-- Autenticacion, persistencia, base de datos e integraciones: NO implementadas.
-- Documentacion de producto/UX/arquitectura: extensa (fases 2 a 4.0), pero el
-  codigo actual no implementa todas esas funcionalidades.
+- App web: Next.js 14.2.35 (App Router) + TypeScript.
+- Supabase: proyecto SHARDOPS activo, PostgreSQL 17.12.0.009 (compatible con
+  PostgreSQL 15+ de ADR-007), 3 migraciones aplicadas. Advisors de seguridad y
+  rendimiento sin hallazgos.
+- Autenticacion: /register, /login, logout, /auth/callback (PKCE y token_hash),
+  middleware de sesion y proteccion de rutas privadas.
+- Registro y confirmacion de correo: verificados por el usuario desde la UI y
+  comprobados en auth.users (cuenta confirmada). Redirect URL de desarrollo
+  configurada: http://localhost:3000/auth/callback.
+- Dashboard (/): requiere sesion; Sidebar con usuario/email + logout, panel
+  Copilot visual y gestion del proyecto MU Online (crear, leer, editar
+  nombre/descripcion/etapa, eliminar), persistido en PostgreSQL con RLS.
+  El MVP limita la aplicacion a un proyecto por cuenta; el esquema admite varios.
+- Persistencia: verificada tras recargar, cerrar sesion y volver a iniciar sesion.
+- Aislamiento RLS: verificado con dos cuentas de prueba independientes, en API y
+  en UI. Los datos reales del usuario no se modificaron durante las pruebas.
+- Readiness Score y Tareas Pendientes: marcadores "—" sin calculo ni persistencia.
+  Otras secciones del Sidebar siguen deshabilitadas.
+- Copilot: panel visual con respuestas de demostracion; no consulta datos reales.
+- Tests automatizados del repositorio: NO existen (sin script "test" ni archivos
+  de prueba). La verificacion se realizo con scripts E2E temporales externos,
+  creando y eliminando cuentas/datos claramente identificados como de prueba.
 
-2. CORRECCIONES APLICADAS EN LA ESTABILIZACION
-----------------------------------------------
-Codigo y configuracion:
-- Corregido import y render del componente Dashboard en src/app/page.tsx.
-- Corregido error de sintaxis JSX en dashboard.tsx (className con expresion).
-- Corregido tipado de tareas y agregado de tareas con input editable.
-- Eliminado aria-label duplicado en copilot-panel.tsx.
-- Panel Copilot ahora visible (quitado opacity-0) y con minimizar/enfocar
-  funcionales; iconos SVG validos.
-- Sidebar: iconos Lucide renderizados correctamente; enlaces inexistentes
-  deshabilitados; layout con margen izquierdo compensando el sidebar fijo.
-- Fuente Inter aplicada al body.
-- Creado postcss.config.js (Tailwind + Autoprefixer + postcss-flexbugs-fixes).
-- Corregido globals.css (regla @transition invalida eliminada; variables
-  faltantes agregadas; colores alineados a #a259ff, #00d4ff, #4ecdc4).
-- tailwind.config.ts actualizado a canales RGB con <alpha-value> y escalas
-  success/warning/error.
-- next.config.js renombrado a next.config.mjs (elimina advertencia ESM).
-- Agregado .eslintrc.json y script "typecheck"; eliminado script "test" invalido.
-- Agregado .gitignore en la raiz (node_modules, .next, tsbuildinfo, env, etc.).
+2. TRABAJO REALIZADO
+--------------------
+Estabilizacion previa (commit d19ab30):
+- Corregido render de Dashboard, JSX, tipado, Copilot visible, iconos, layout,
+  fuente Inter, PostCSS, estilos/tailwind, next.config.mjs, ESLint, typecheck y
+  .gitignore.
+- Dependencias: next 14.2.4 -> 14.2.35; postcss 8.4.32 -> 8.5.35 y override
+  "postcss": "8.5.35" para la copia transitiva de next (antes 8.4.31).
 
-Dependencias:
-- next: 14.2.4 -> 14.2.35 (ultima version de la linea 14.x, correccion segura
-  dentro de la misma version mayor).
-- postcss (directa): 8.4.32 -> 8.5.35 (corrige vulnerabilidades reportadas).
-- Override de npm: "postcss": "8.5.35" para forzar que la copia transitiva que
-  usa next (que pedia 8.4.31) use la version corregida.
-- No se uso --force ni --legacy-peer-deps.
-- No se actualizaron paquetes ajenos a la correccion.
+Integracion Supabase (incluida en el commit de cierre del primer incremento):
+- Dependencias agregadas: @supabase/supabase-js 2.120.1 y @supabase/ssr 0.12.7.
+- Clientes separados: src/lib/supabase/env.ts (anon key o publishable key),
+  client.ts (navegador), server.ts (servidor), middleware.ts + src/middleware.ts.
+- Autenticacion: login/register pages y formularios, logout-button, auth callback,
+  traduccion de errores y aviso de configuracion.
+- Aplicacion: layout raiz, grupo (app) protegido, page.tsx con consulta real de
+  perfil/proyectos, dashboard.tsx, project-manager.tsx, sidebar.tsx,
+  copilot-panel.tsx (vista previa sin datos conectados).
+- Server Actions de proyectos con Zod (ya existente en 3.23.8), verificacion de
+  usuario, filtros por propietario y limite MVP de un proyecto por cuenta.
+- Migraciones aplicadas en Supabase:
+  1) 20261217000000_initial_profiles_projects.sql: profiles, projects, indices,
+     triggers updated_at y handle_new_user, backfill de perfiles, grants y RLS.
+  2) 20261217000001_optimize_rls_policies.sql: RLS con (select auth.uid()).
+  3) 20261217000002_grant_service_role.sql: privilegios de service_role (solo
+     servidor; nunca expuesto al navegador).
+- .env.example versionable; .env.local local configurado por el usuario e
+  ignorado por Git. supabase/.temp/ de la CLI ignorado por Git.
 
 3. VERIFICACIONES EJECUTADAS (17/12/2026)
 -----------------------------------------
-- npm install:
-  OK. 422 paquetes auditados, sin errores de resolucion.
-  (npm reporta 16 vulnerabilidades restantes, ver seccion 4).
-- npm run typecheck (tsc --noEmit):
-  OK. Sin errores.
-- npm run lint (next lint):
-  OK. Sin warnings ni errores.
-- Tests:
-  NO DISPONIBLES. package.json no define script "test" ni existen archivos
-  *.test.* / *.spec.* en el proyecto. No se inventan resultados.
-- npm run build (next build con Next 14.2.35):
-  OK. Compilacion, lint y typecheck correctos; genera / estatica.
-  First Load JS: 89.7 kB.
-- npm run dev:
-  OK. Servidor inicia en http://localhost:3000 ("Ready in 1977ms").
-  GET / -> HTTP 200; Dashboard, Sidebar y Copilot presentes en el HTML.
-- npm audit:
-  Falla (exit 1) con 16 vulnerabilidades restantes: 1 critica, 7 altas,
-  8 moderadas. Detalle y justificacion en la seccion 4.
+- npm run typecheck (tsc --noEmit): OK, sin errores.
+- npm run lint (next lint): OK, sin warnings ni errores.
+- npm run build (Next 14.2.35, con .env.local configurado): OK.
+  Rutas dinamicas /, /login, /register, /auth/callback; middleware 89.3 kB;
+  First Load JS / 92 kB.
+- npm run start (build de produccion): OK; GET / sin sesion -> 307 a /login;
+  /login -> 200 con formulario real.
+- Pruebas API reales contra Supabase (script temporal): 35/35 checks aprobados.
+  Incluyen: creacion de 2 usuarios confirmados, login password/refresh/logout,
+  trigger de profile y updated_at, estado vacio, creacion/lectura/edicion/borrado
+  de proyecto, restriccion CHECK de etapa invalida, anon sin acceso (lectura e
+  insercion 401), aislamiento RLS bidireccional A/B (lectura, update, delete,
+  insercion a nombre ajeno), rechazo de transferencia de propiedad, proteccion
+  del perfil ajeno y limpieza de datos de prueba.
+- Pruebas E2E de UI con Playwright/Chrome contra build de produccion (script
+  temporal de cierre): 16/16 checks aprobados. Incluyen ruta privada -> /login,
+  login, estado vacio, crear/recargar/editar/recargar, logout, proteccion tras
+  logout, persistencia tras nuevo login, B no ve el proyecto de A, eliminacion
+  con estado vacio persistente, callback valido con token_hash, callback invalido
+  -> /login, sin errores JS no capturados y limpieza total de cuentas de prueba.
+- Registro y confirmacion de correo: completados por el usuario en la UI. La base
+  confirma 1 cuenta real con email_confirmed_at, 1 perfil y 1 proyecto. Los tests
+  posteriores no modificaron ni eliminaron esos datos (hash de filas identico
+  antes y despues).
+- Configuracion Auth revisada via Management API (sin exponer tokens):
+  site_url=http://localhost:3000, redirect URL=http://localhost:3000/auth/callback,
+  mailer_autoconfirm=false, email habilitado, disable_signup=false, anonimos y
+  Google deshabilitados.
+- Base de datos: 3 migraciones aplicadas, advisors security/performance sin
+  hallazgos, 0 cuentas de prueba restantes.
+- npm audit: mantiene 16 vulnerabilidades (1 critica, 7 altas, 8 moderadas).
 
 4. VULNERABILIDADES RESTANTES (PENDIENTES)
 ------------------------------------------
 Produccion (npm audit --omit=dev): 2 vulnerabilidades
-- next@14.2.35: severidad critica. Varias advisories (DoS, SSRF, cache
-  poisoning, XSS, RCE en Image Optimization, etc.) afectan a next <= 15.5.28.
-  14.2.35 es la ultima version publicada de la linea 14.x; no existe parche
-  dentro de Next 14. La correccion requiere migracion mayor a Next 16.5.3
-  (o al menos salto a linea 15.5.29+/16.x, a evaluar). NO se realizo por
-  instruccion expresa de no introducir migraciones mayores sin aprobacion.
-- zod@3.23.8: severidad alta (agotamiento de memoria en validacion de
-  colecciones). Afecta a zod < 4.6.6; no hay parche en 3.x. Requiere salto
-  mayor a zod@4.6.7 (cambio de API potencial). No se realizo migracion mayor.
-  Alternativa a evaluar: actualizar a zod 4 con pruebas, o retirar la
-  dependencia si se confirma que no se usara (actualmente no se importa en src).
+- next@14.2.35: severidad critica (advisories para next <= 15.5.28).
+  Ultima 14.x; correccion requiere salto mayor (next@16.5.3 o evaluar 15.5.31).
+- zod@3.23.8: severidad alta (afecta < 4.6.6). Se usa en validacion de proyectos;
+  el parche requiere zod@4.6.7 (mayor).
 
-Desarrollo (devDependencies): 14 vulnerabilidades (8 moderadas, 6 altas)
-Causadas por la cadena de herramientas de linting, todas requieren versiones
-mayores:
-- eslint@8.57.0 -> corregido en eslint 10.17.0 (mayor).
-- eslint-config-next@14.2.4 y @next/eslint-plugin-next (via glob/minimatch)
-  -> corregido en eslint-config-next 16.5.3 (mayor).
-- typescript-eslint@7.16.0 y sus paquetes @typescript-eslint/* (via minimatch)
-  -> corregido en typescript-eslint 8.76.0 (mayor).
-No afectan al bundle de produccion (no se incluyen con --omit=dev), pero
-deben planificarse en una tarea dedicada de actualizacion de tooling.
+Desarrollo (14: 8 moderadas, 6 altas): cadena eslint/eslint-config-next/
+typescript-eslint; parches solo en versiones mayores. No incluida en el bundle.
 
-5. PENDIENTES FUNCIONALES (NO IMPLEMENTADO)
--------------------------------------------
-- Rutas y pantallas de las demas secciones (solo existe /).
-- Backend, API, persistencia y datos reales (todo el dashboard es mock).
-- Copilot real (solo respuestas simuladas).
-- Tests unitarios/e2e y CI.
-- Migracion mayor de Next.js y actualizacion mayor de tooling dev (ver seccion 4).
-- Revision y aprobacion de la actualizacion a zod 4.x.
-- `npm audit` no queda en 0; las vulnerabilidades restantes estan documentadas
-  y no ocultadas.
+5. PENDIENTES
+-------------
+- Configurar Site URL y Redirect URL de produccion al desplegar:
+  https://<dominio> y https://<dominio>/auth/callback.
+- Configurar SMTP propio para produccion (el registro de desarrollo ya funciono
+  con la configuracion actual de Supabase).
+- Completar modulos pendientes: Readiness real, tareas persistentes, resto de
+  secciones del Sidebar, Copilot con datos reales, tests automatizados/CI.
+- Actualizaciones mayores de seguridad pendientes (Next 16.x, Zod 4.x, tooling).
 
 6. CONCLUSION
 -------------
-La base web compila, pasa typecheck y lint, inicia en desarrollo y responde
-HTTP 200. Las correcciones de estabilizacion y las actualizaciones seguras de
-dependencias (Next 14.2.35 y PostCSS 8.5.35) estan aplicadas y verificadas.
-Quedan 2 vulnerabilidades de produccion que exigen saltos mayores (Next 16.x y
-zod 4.x) y vulnerabilidades de tooling de desarrollo, pendientes de decision.
+El primer incremento funcional queda cerrado tecnicamente: Supabase conectado,
+autenticacion real con confirmacion de correo, sesion persistente, creacion y
+edicion de proyectos MU Online persistidos en PostgreSQL y aislamiento RLS
+verificado con cuentas de prueba. La base compila, pasa typecheck/lint/build y
+arranca en produccion. Quedan como deuda tecnica la configuracion de produccion,
+SMTP propio, tests automatizados/CI y actualizaciones mayores de seguridad.

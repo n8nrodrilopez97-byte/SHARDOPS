@@ -7,8 +7,8 @@ import {
   Folder,
   TrendingUp,
   Settings,
-  LogOut,
 } from "lucide-react"
+import { LogoutButton } from "@/components/logout-button"
 
 const navItems = [
   { icon: LayoutDashboard, label: "Dashboard", href: "/", enabled: true },
@@ -18,10 +18,9 @@ const navItems = [
   { icon: Folder, label: "Inteligencia", href: "/intelligence", enabled: false },
   { icon: TrendingUp, label: "Market", href: "/market", enabled: false },
   { icon: Settings, label: "Finanzas", href: "/finances", enabled: false },
-  { icon: LogOut, label: "Salir", href: "/login", enabled: false },
 ]
 
-export function Sidebar() {
+export function Sidebar({ displayName, email }: { displayName: string; email: string }) {
   const itemClasses =
     "flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
 
@@ -66,6 +65,12 @@ export function Sidebar() {
           )
         })}
       </nav>
+
+      <div className="border-t border-border p-4">
+        <p className="truncate text-sm font-medium text-foreground">{displayName}</p>
+        <p className="truncate text-xs text-muted-foreground">{email}</p>
+        <LogoutButton />
+      </div>
     </aside>
   )
 }

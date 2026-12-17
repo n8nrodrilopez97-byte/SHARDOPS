@@ -8,12 +8,10 @@ type Message = {
   content: string
 }
 
-const RESPONSES = [
-  "Analizando tu proyecto... Identifico que falta definir el proveedor y las rates de economía.",
-  "Basándome en tu Readiness Score de 72/100, te recomiendo completar la validación de infraestructura antes de abrir.",
-  "He detectado un posible desbalance en la economía del servidor. Te sugiero ajustar la tasa de drop x1.5.",
-  "Tus últimas 5 decisiones están bien documentadas. ¿Necesitas recuperarlas?",
-  "Hay 3 tareas pendientes: ajustar rates, definir proveedor y configurar backup automático.",
+const PREVIEW_RESPONSES = [
+  "El Copilot todavía no está conectado a los datos del proyecto ni a módulos de análisis. Esta es una respuesta de demostración de la interfaz.",
+  "La integración del Copilot con la información persistente del proyecto está pendiente. Por ahora no puedo analizar tus datos reales.",
+  "Aún no tengo acceso a Readiness, tareas, finanzas ni mercado. Esta respuesta no utiliza información de tu proyecto.",
 ]
 
 export function CopilotPanel() {
@@ -28,11 +26,11 @@ export function CopilotPanel() {
     setMessages((prev) => [...prev, { role: "user", content: trimmed }])
     setMessage("")
 
-    // Simulate Copilot response
+    // Respuesta de vista preliminar: el Copilot aún no consulta datos reales.
     setTimeout(() => {
-      const randomResponse = RESPONSES[Math.floor(Math.random() * RESPONSES.length)]
-      setMessages((prev) => [...prev, { role: "copilot", content: randomResponse }])
-    }, 500)
+      const response = PREVIEW_RESPONSES[messages.length % PREVIEW_RESPONSES.length]
+      setMessages((prev) => [...prev, { role: "copilot", content: response }])
+    }, 300)
   }
 
   if (minimized) {
@@ -57,7 +55,10 @@ export function CopilotPanel() {
       <div className="flex items-center justify-between border-b border-border px-4 py-3">
         <div className="flex items-center gap-3">
           <Brain className="w-5 h-5 text-primary" />
-          <span className="font-medium text-foreground">SHARDOPS Copilot</span>
+          <div>
+            <span className="font-medium text-foreground">SHARDOPS Copilot</span>
+            <p className="text-[10px] uppercase tracking-wide text-muted-foreground">Vista preliminar · sin datos conectados</p>
+          </div>
         </div>
         <div className="flex items-center gap-1">
           <button
@@ -82,7 +83,9 @@ export function CopilotPanel() {
       <div className={`flex flex-col ${focused ? "h-[28rem]" : "h-80"}`}>
         <div className="flex-1 space-y-2 overflow-y-auto p-4">
           {messages.length === 0 ? (
-            <p className="text-sm text-muted-foreground">Escribe aquí o usa /comandos para consultar al Copilot.</p>
+            <p className="text-sm text-muted-foreground">
+              El Copilot aún no está conectado a tus datos. Este panel es una vista preliminar de la interfaz.
+            </p>
           ) : (
             messages.map((msg, index) => (
               <div
