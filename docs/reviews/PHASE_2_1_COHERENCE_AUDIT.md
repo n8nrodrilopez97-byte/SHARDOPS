@@ -20,7 +20,13 @@ La auditoría de coherencia Fase 2.1 ha revisado 9 documentos principales (PRD, 
 
 **Compatibilidad con ADR:** TOTAL - Todos los diseños del Copilot son compatibles con los ADR-001, ADR-003 y ADR-004. No hay contradicciones con .NET 10 LTS, almacenamiento WAL, identidad de servicio o DPAPI. Las restricciones operativas del agente (solo lectura, directorios propios, sin código/infraestructura) están respetadas en todos los documentos.
 
-**Dictamen: APROBADO CON OBSERVACIONES** - El conjunto documental es coherente y consistente, con 3 observaciones que deben abordarse antes de considerar la Fase 2 lista para ejecución. Las observaciones no son bloqueantes para la definición del producto, pero requieren ajustes menores en el modelo de memoria y los flujos de autorización.
+**Dictamen: APROBADO CON OBSERVACIONES** - El conjunto documental es coherente y consistente, con **5 correcciones solicitadas** (no bloqueantes) y **3 observaciones críticas** que deben abordarse antes de considerar la Fase 2 lista para ejecución. Las observaciones no son bloqueantes para la definición del producto, pero requieren ajustes en el modelo de memoria, los flujos de autorización y los límites de recomendaciones financieras.
+
+Las observaciones se distinguen en los siguientes tipos:
+- **Correcciones solicitadas (no bloqueantes):** Recomendaciones de mejora que no impiden el avance pero que deben implementarse en iteraciones subsiguientes.
+- **Observaciones críticas:** Hallazgos de seguridad y coherencia que requieren ajustes documentales antes de la ejecución.
+- **Decisiones de producto:** Aprobaciones necesarias antes de proceder a correcciones (5 decisiones pendientes en la Sección 8 del dictamen).
+- **Recomendaciones no aprobadas:** Hallazgos que fueron analizados pero no siguen como requisito inmediato.
 
 ---
 

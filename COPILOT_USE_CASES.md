@@ -318,7 +318,7 @@ El Copilot debe:
 "Entiendo tu decisión. Quiero registrar que recomendé [X] con la justificación de [Y], identificando el riesgo de [Z]. Estoy a disposición para monitorear los resultados de cerca y ayudarte a readaptar la configuración si los resultados no son los esperados. Anotado en memoria: decisión del fundador de [desviación], fecha."
 
 ### Acciones propuestas
-- Registrar la recomendación del Copilot y su justificación en memoria.
+- Registrar la recomendación del Copilot y su justificación en memoria, incluyendo el campo `riesgo_asumido`.
 - Registrar la decisión del fundador y sus razones.
 - Crear una tarea de seguimiento: "Monitorear indicadores críticos tras decisión contraria".
 - Ofrecer re-evaluación después de un período definido.
@@ -328,10 +328,10 @@ El Copilot debe:
 - Nivel 1 (Riesgo Bajo): Registro, documentación, monitoreo posterior.
 
 ### Resultado y registro en memoria
-- Se registra la recomendación original del Copilot con fecha y justificación.
+- Se registra la recomendación original del Copilot con fecha y justificación, incluyendo el nivel de riesgo asumido por el fundador.
 - Se registra la decisión del fundador y sus razones.
 - Se crea la tarea t-007: "Monitorear indicadores post-decisión".
-- Se registra en memoria: `mem-20240315-007` (recomendación vs decisión del fundador, fecha).
+- Se registra en memoria: `mem-20240315-007` (recomendación vs decisión del fundador, riesgo asumido, fecha).
 - El Copilot mantiene disposición para re-evaluar después de un período definido.
 
 ---

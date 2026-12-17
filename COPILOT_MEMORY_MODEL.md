@@ -58,7 +58,8 @@ Cada pieza relevante de información debe conservar los siguientes metadatos:
 | `historial` | Cambios o actualizaciones posteriores. | `actualizado el 2024-03-20: versión corregida a 1.0.9-service` |
 | `proyecto_asociado` | Identificador del proyecto. | `proj-MU1234` |
 | `relacion_tareas` | Relación con tareas identificadas. | `tareas: [t-001, t-005]` |
-| `relacion_decisiones` | Relación con decisiones tomadas. | `decisiones: [dec-20240310]` |
+| `relacion_decisiones` | Relación con decisiones tomadas. | `decisiones: [dec-20240312]` |
+| `riesgo_asumido` | Nivel de riesgo que el fundador asume al tomar la decisión. | `bajo`, `medio`, `alto` o `crítico` |
 | `relacion_incidencias` | Relación con incidencias reportadas. | `incidencias: [inc-20240318]` |
 
 ## 3. Estados de Conocimiento
@@ -138,11 +139,11 @@ registro_memoria {
 >
 > **Copilot:** "Según la memoria del proyecto (mem-20240401-001, estado: corroborado, nivel_confianza: alto), el 1 de abril decidimos implementar la cuenta virtual `NT SERVICE\ShardOpsAgent` con DPAPI `CurrentUser`, quedando pendiente la validación en WP6. Esta decisión se relaciona con la tarea t-012 de configuración de identidad y la decisión dec-20240401."
 
-### Escenario 2: Detección de Información Desactualizada
+### Escenario 2: Detección de Información Desactualizada>
 >
 > **Copilot:** "La información sobre el proveedor 'DarkMetro 1.0' que registramos en marzo está marcada como `desactualizado` desde el 15 de abril, cuando comenzamos a evaluar 'WindAdmin 2.1'. ¿Desea actualizar la referencia o continuar con la evaluación actual?"
 
-### Escenario 3: Detección de Conflicto
+### Escenario 3: Detección de Conflicto>
 >
 > **Copilot:** "Existe un conflicto en la memoria del proyecto: la memoria mem-20240315-001 declara la versión del emulador como 'DarkMetro 1.0.9', mientras que la memoria mem-20240405-001 (detectada mediante análisis de logs) indica '1.0.7'. Ambas tienen `nivel_confianza: alto`. ¿Desea resolver esta discrepancia antes de continuar con la tarea t-012?"
 

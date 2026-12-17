@@ -52,7 +52,7 @@ Especificar cómo SHARDOPS Copilot se relaciona y comparte contexto con los comp
 ### H. Business Management
 - **Contexto compartido:** El Copilot conoce la situación financiera actual (costos, ingresos, proyecciones, Readiness Score área finanzas).
 - **Recomendaciones contextualizadas:** Las recomendaciones relacionadas con finanzas están basadas en los supuestos y datos actuales.
-- **Integración:** Las recomendaciones financieras del Copilot cruzan información de Business Management con las necesidades del proyecto.
+- **Integración:** Las recomendaciones financieras del Copilot cruzan información de Business Management con las necesidades del proyecto. Cuando una recomendación financiera dependa de información de Market Intelligence, el Copilot debe cruzar ambas fuentes o advertir explícitamente que el análisis está incompleto si no puede realizarse el cruce.
 - **Resultado:** Las decisiones financieras son consistentes con la situación real del proyecto y no contradicen datos registrados.
 
 ### I. Document Library
