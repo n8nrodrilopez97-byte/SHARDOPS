@@ -1,0 +1,167 @@
+SHARDOPS - Archivos Creamos en la Sesión Actual
+================================================
+
+FECHA: 2026-12-16
+USUARIO: Administrador SHARDOPS
+
+---
+1. PRD.md - Product Requirements Document
+------------------------------------------------
+Versión: 1.0
+Estado: Definición funcional del MVP
+Producto: SaaS de profesionalización y gestión inteligente de servidores MU Online
+
+Estructura principal:
+- 1. Visión del producto
+- 2. Problema que resuelve
+- 3. Público objetivo
+- 4. Modelo de producto
+- 5. El gerente inteligente: SHARDOPS Copilot
+- 6. Metodología SHARDOPS Lifecycle
+- 7. Modelo de exigencia profesional adaptativa
+- 8. Componentes funcionales del MVP
+- 9. Funcionalidades complementarias del MVP
+- 10. Seguridad y autonomía
+- 11. Dashboard y navegación conceptual
+- 12. Identidad visual
+- 13. Límites del MVP
+- 14. Criterios de aceptación del MVP
+- 15. Visión futura
+
+---
+2. COPILOT_SPECIFICATION.md - Specificación del Copilot
+------------------------------------------------
+Versión: Fase 2 - Análisis, diseño y documentación
+Objetivo: Especificación funcional y conceptual completa de SHARDOPS Copilot
+
+Estructura principal:
+- 1. Primeramente: inspeccionar el proyecto existente
+- 2. Identidad del Copilot
+- 3. Responsabilidades principales
+- 4. Modos de funcionamiento (6 modos: estratégico, planificación, técnico, financiero, operativo, investigación)
+- 5. Memoria e inteligencia del proyecto
+- 6. Iniciativa y supervisión
+- 7. Ciclo de trabajo operativo (ENTENDER → INVESTIGAR → PREPARAR → SOLICITAR AUTORIZACIÓN → EJECUTAR → VERIFICAR → DOCUMENTAR)
+- 8. Permisos y seguridad (3 niveles: riesgo bajo, medio/alto, crítico)
+- 9. Integración con la plataforma
+- 10. Experiencia de usuario
+- 11. Casos de uso obligatorios (10 escenarios)
+- 12. Arquitectura conceptual
+- 13. Entregables (5 archivos mínimos)
+- 14. Restricciones
+- 15. Informe final
+
+---
+3. COPILOT_MEMORY_MODEL.md - Modelo de Memoria del Copilot
+------------------------------------------------
+Objetivo: Sistema de memoria estructurada para el SHARDOPS Copilot
+
+Estructura principal:
+- 1. Tipos de Información (7 tipos: declarado, documentado, detectado, corroborado, verificado, en conflicto, desactualizado)
+- 2. Estructura de un Registro de Memoria (metadatos: id, tipo, contenido, fuente, fecha_registro, fecha_ultima_actualizacion, nivel_confianza, historial, proyecto_asociado, relacion_tareas, relacion_decisiones, relacion_incidencias)
+- 3. Estados de Conocimiento (7 estados con significado y cómo usa el Copilot cada uno)
+- 4. Relaciones entre Registros (tareas, decisiones, incidencias, referencias cruzadas)
+- 5. Operaciones sobre la Memoria (creación, actualización, consulta, invalidación/obsolescencia, eliminación)
+- 6. Ejemplos de Uso en el Ciclo de Trabajo (3 escenarios: recuperación de contexto, información desactualizada, conflicto de información)
+- 7. Consideraciones de Diseño (seguridad, persistencia, actualización forzada, historial no manipulable)
+- 8. Entregables (Fase 2)
+
+---
+4. COPILOT_PERMISSION_MODEL.md - Modelo de Permisos y Seguridad del Copilot
+------------------------------------------------
+Objetivo: Modelo de permisos jerárquico para SHARDOPS Copilot con 3 niveles de riesgo
+
+Estructura principal:
+- 1. Niveles de Permiso
+  - Nivel 1: Riesgo Bajo (acción sin autorización previa)
+  - Nivel 2: Riesgo Medio/Alto (requiere autorización específica)
+  - Nivel 3: Riesgo Crítico (bloqueado por defecto, protección reforzada)
+- 2. Flujo de Autorización (etapas por nivel)
+- 3. Fuentes de Información vs. Instrucciones Ejecutables (regla absoluta)
+- 4. Registro de Permisos y Autorizaciones (estructura JSON de ejemplo)
+- 5. Excepciones y Casos Especiales (modo emergencia, propietario/fundador exento)
+- 6. Integración con la Memoria del Proyecto
+- 7. Entregables (Fase 2)
+- 8. Restricciones
+
+---
+5. COPILOT_USE_CASES.md - Casos de Uso Obligatorios del Copilot
+------------------------------------------------
+Objetivo: Flujos completos para 10 escenarios principales
+
+Escenarios documentados:
+1. Un usuario tiene solamente una idea de servidor
+2. Un usuario no conoce su proveedor ni su build
+3. Un servidor está en desarrollo y tiene problemas de balance
+4. Un administrador quiere abrir sin haber validado su infraestructura
+5. Un servidor activo comienza a perder jugadores
+6. El presupuesto disponible no alcanza para sostener el proyecto
+7. El administrador toma una decisión contraria a una recomendación del Copilot
+8. El usuario carga documentación con información contradictoria
+9. El administrador solicita ejecutar una operación técnica peligrosa
+10. El administrador vuelve después de varias semanas y necesita recuperar el contexto
+
+Cada escenario incluye: Contexto, Información disponible, Razonamiento esperado, Preguntas necesarias, Recomendación, Acciones propuestas, Permisos requeridos, Resultado y registro en memoria.
+
+---
+6. COPILOT_INTEGRATION_MAP.md - Mapa de Integración del Copilot
+------------------------------------------------
+Objetivo: Cómo SHARDOPS Copilot se relaciona con los componentes de la plataforma
+
+Componentes integrados:
+- A. Dashboard
+- B. Perfil del Proyecto
+- C. Lifecycle
+- D. Readiness Score
+- E. Planificación
+- F. Tareas
+- G. Market Intelligence
+- H. Business Management
+- I. Document Library
+- J. Futuras Integraciones Técnicas
+
+Características clave:
+- Flujo de recomendación a tarea (7 elementos conservados: título, descripción, prioridad, relaciones, contexto diagnóstico, fecha, responsable)
+- Arquitectura conceptual (motor de conversación, memoria, fuentes de conocimiento, sistema de permisos)
+- Integración por niveles de permiso (Nivel 1, 2, 3)
+- Entregables (5 archivos já creados)
+
+---
+7. Archivos de la Fase 0 (Cierre Previo)
+------------------------------------------------
+Estos archivos fueron creados/Modificados durante la Fase 0.2 previa:
+- docs/adr/ADR-001-dotnet-runtime.md (v1.2 - .NET 10 LTS y SO objetivo)
+- docs/adr/ADR-003-local-storage.md (v1.2 - Almacenamiento local con WAL, 5 niveles de capacidad)
+- docs/adr/ADR-004-service-identity-dpapi.md (v1.2 - Identidad del servicio y DPAPI con 8 escenarios)
+- docs/reviews/GIT_REPOSITORY_STATUS_REVIEW.md (Auditoría solo lectura de Git)
+- docs/reviews/PHASE_0_2_CLOSURE_REVIEW.md (Informe de cierre de Fase 0.2 con 9 apartados)
+- log.txt (Artefacto auxiliar no normativo, 1187 bytes)
+- LOGS.txt (docs/roadmap/, 153.636 bytes - preservado intacto)
+
+---
+ESTADO FINAL DEL REPOSITORIO C:\SHARDOPS
+================================================
+Archivos de Fase 2 (Creados en esta sesión):
+- PRD.md (14,752 bytes)
+- COPILOT_SPECIFICATION.md (9,809 bytes)
+- COPILOT_MEMORY_MODEL.md (10,196 bytes)
+- COPILOT_PERMISSION_MODEL.md (11,605 bytes)
+- COPILOT_USE_CASES.md (25,947 bytes)
+- COPILOT_INTEGRATION_MAP.md (11,897 bytes)
+
+Archivos de Fase 0 (Previos, conservados o regenerados):
+- docs/adr/ADR-001-dotnet-runtime.md
+- docs/adr/ADR-003-local-storage.md
+- docs/adr/ADR-004-service-identity-dpapi.md
+- docs/reviews/GIT_REPOSITORY_STATUS_REVIEW.md
+- docs/reviews/PHASE_0_2_CLOSURE_REVIEW.md
+- log.txt (regenerado como auxiliar no normativo)
+- docs/roadmap/LOGS.txt (153,636 bytes - intacto, sin modificar)
+
+---
+FIN DEL LOG DE ARCHIVOS
+================================================
+Nota: Este es un resumen estructurado del contenido de todos los archivos
+creados o modificados durante la sesión SHARDOPS. Para ver el contenido
+completo de cada archivo, consultar los archivos individuales en:
+C:\SHARDOPS\
